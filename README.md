@@ -4,7 +4,7 @@ Gerenciador financeiro pessoal feito em Dart, que funciona no terminal do comput
 
 ## Integrantes
 
-- [Seu nome completo]
+- Hevila Sousa de Freitas
 - Julyanna Silva Cacau
 
 **Trilha:** Desenvolvimento Mobile
