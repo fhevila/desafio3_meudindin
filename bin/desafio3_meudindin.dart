@@ -123,6 +123,9 @@ Future<void> mostrarResumo(GerenciadorFinanceiro gerenciador) async {
   print('Total de receitas: ${formatarReais(gerenciador.totalReceitas())}');
   print('Total de despesas: ${formatarReais(gerenciador.totalDespesas())}');
   print('Saldo:             ${formatarReais(gerenciador.saldo())}');
+  if (gerenciador.saldo() < 0){
+    print('\n Atenção: voce gastou mais do que ganhou!');
+  }
 
   print('\nGastos por categoria:');
   Map<String, double> gastos = gerenciador.gastosPorCategoria();
