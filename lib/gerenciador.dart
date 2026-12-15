@@ -33,6 +33,16 @@ class GerenciadorFinanceiro {
     return resultado;
   }
 
+  // Procura movimentação por ID
+  Movimentacao? buscarPorId(int id){
+    for (Movimentacao movimentacao in movimentacoes){
+      if (movimentacao.id == id){
+        return movimentacao;
+      }
+    }
+    return null;
+  }
+
   // Remove pelo ID. Retorna true se encontrou e removeu.
   bool remover(int id) {
     for (int i = 0; i < movimentacoes.length; i++) {

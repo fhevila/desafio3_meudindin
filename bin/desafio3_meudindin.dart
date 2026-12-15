@@ -97,10 +97,21 @@ void filtrarMovimentacoes(GerenciadorFinanceiro gerenciador) {
 
 void removerMovimentacao(GerenciadorFinanceiro gerenciador) {
   int id = lerId('\nDigite o ID da movimentação que deseja remover: ');
-  if (gerenciador.remover(id)) {
+  Movimentacao? movimentacao = gerenciador.buscarPorId(id);
+
+  if (movimentacao == null) {
+    print('Não existe movimentação com o ID $id.');
+    return;
+  }
+  print('\nVocê selecionou:');
+  movimentacao.exibir();
+  stdout.write('Tem certeza que deseja remover? (s/n)');
+  String resposta = (stdin.readLineSync(encoding: utf8) ?? '').trim().toLowerCase();
+  if (resposta == 's') {
+    gerenciador.remover(id);
     print('Movimentação $id removida com sucesso!');
   } else {
-    print('Não existe movimentação com o ID $id.');
+    print('Remoção cancelada');
   }
 }
 
