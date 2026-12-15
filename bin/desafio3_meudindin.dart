@@ -39,7 +39,11 @@ Future<void> main() async {
       default:
         print('Opção inválida! Escolha um número do menu.');
     }
+    if (opcao != '0') {
+      pausar();
+    }
   } while (opcao != '0');
+
 }
 
 void mostrarMenu() {

@@ -45,6 +45,13 @@ int lerId(String mensagem) {
   }
 }
 
+// Espera o usuário apertar Enter antes de continuar
+void pausar() {
+  stdout.write('\nPressione Enter para voltar ao menu...');
+  stdin.readLineSync(encoding: utf8);
+}
+
+
 // Deixa a categoria padronizada. Ex.: "aLIMENTAÇÃO" vira "Alimentação"
 String formatarCategoria(String texto) {
   return texto[0].toUpperCase() + texto.substring(1).toLowerCase();
