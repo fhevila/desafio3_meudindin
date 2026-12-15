@@ -1,10 +1,12 @@
 import 'dart:io';
+import 'dart:convert';
+
 
 // Lê um texto e não aceita vazio
 String lerTexto(String mensagem) {
   while (true) {
     stdout.write(mensagem);
-    String texto = (stdin.readLineSync() ?? '').trim();
+    String texto = (stdin.readLineSync(encoding: utf8) ?? '').trim();
     if (texto.isNotEmpty) {
       return texto;
     }
@@ -17,7 +19,7 @@ double lerValor(String mensagem) {
   while (true) {
     stdout.write(mensagem);
     // Troca vírgula por ponto, para aceitar 25,50 e 25.50
-    String entrada = (stdin.readLineSync() ?? '').trim().replaceAll(',', '.');
+    String entrada = (stdin.readLineSync(encoding: utf8) ?? '').trim().replaceAll(',', '.');
     try {
       double valor = double.parse(entrada);
       if (valor > 0 && valor.isFinite) {
@@ -34,7 +36,7 @@ double lerValor(String mensagem) {
 int lerId(String mensagem) {
   while (true) {
     stdout.write(mensagem);
-    String entrada = (stdin.readLineSync() ?? '').trim();
+    String entrada = (stdin.readLineSync(encoding: utf8) ?? '').trim();
     try {
       return int.parse(entrada);
     } catch (erro) {

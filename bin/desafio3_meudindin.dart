@@ -2,6 +2,7 @@ import 'dart:io';
 import 'package:desafio3_meudindin/movimentacao.dart';
 import 'package:desafio3_meudindin/gerenciador.dart';
 import 'package:desafio3_meudindin/entradas.dart';
+import 'dart:convert';
 
 Future<void> main() async {
   GerenciadorFinanceiro gerenciador = GerenciadorFinanceiro();
@@ -18,7 +19,7 @@ Future<void> main() async {
   do {
     mostrarMenu();
     stdout.write('Escolha uma opção: ');
-    opcao = (stdin.readLineSync() ?? '').trim();
+    opcao = (stdin.readLineSync(encoding: utf8) ?? '').trim();
 
     switch (opcao) {
       case '1':
@@ -80,7 +81,7 @@ void filtrarMovimentacoes(GerenciadorFinanceiro gerenciador) {
   print('2 - Despesas');
   print('3 - Categoria');
   stdout.write('Escolha: ');
-  String escolha = (stdin.readLineSync() ?? '').trim();
+  String escolha = (stdin.readLineSync(encoding: utf8) ?? '').trim();
 
   if (escolha == '1') {
     listarMovimentacoes(gerenciador.filtrarPorTipo('receita'));
